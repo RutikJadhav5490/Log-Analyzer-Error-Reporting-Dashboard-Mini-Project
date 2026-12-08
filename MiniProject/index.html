@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Log Search Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Log Search Dashboard</h1>
+            <p>Search and Analyze Application Logs</p>
+        </header>
+
+        <div class="stats">
+
+            <div class="card error">
+                <h3>120</h3>
+                <p>Errors</p>
+            </div>
+
+            <div class="card warning">
+                <h3>65</h3>
+                <p>Warnings</p>
+            </div>
+
+            <div class="card info">
+                <h3>350</h3>
+                <p>Info Logs</p>
+            </div>
+
+            <div class="card total">
+                <h3>535</h3>
+                <p>Total Logs</p>
+            </div>
+
+        </div>
+
+        <div class="filter-section">
+
+            <h2>Search Filters</h2>
+
+            <div class="filters">
+
+                <!-- Error Type -->
+                <input type="text"
+                    id="errorType"
+                    list="errorTypes"
+                    placeholder="🔴 Error Type">
+
+                <datalist id="errorTypes">
+                    <option value="NullPointerException">
+                    <option value="DatabaseConnectionError">
+                    <option value="TimeoutException">
+                    <option value="FileNotFoundException">
+                    <option value="AuthenticationError">
+                    <option value="MemoryLeakError">
+                    <option value="APIRequestFailure">
+                    <option value="IndexOutOfBoundsException">
+                    <option value="NetworkError">
+                    <option value="ValidationError">
+                </datalist>
+
+                <!-- Application Name -->
+                <input type="text"
+                    id="application"
+                    list="applications"
+                    placeholder="📦 Application Name">
+
+                <datalist id="applications">
+                    <option value="PaymentService">
+                    <option value="OrderService">
+                    <option value="UserService">
+                    <option value="InventoryService">
+                    <option value="Atlas">
+                    <option value="Phoenix">
+                    <option value="Nimbus">
+                    <option value="Orion">
+                    <option value="Zenith">
+                    <option value="Aquila">
+                    <option value="Vertex">
+                    <option value="Horizon">
+                    <option value="Titan">
+                    <option value="Nova">
+                </datalist>
+
+                <!-- Priority -->
+                <input type="text"
+                    id="priority"
+                    list="priorities"
+                    placeholder="⚡ Priority">
+
+                <datalist id="priorities">
+                    <option value="Critical">
+                    <option value="High">
+                    <option value="Medium">
+                    <option value="Low">
+                </datalist>
+
+                <!-- Timestamp -->
+                <input type="datetime-local"
+                    id="timestamp">
+
+                <!-- Keyword -->
+                <input type="text"
+                    id="keyword"
+                    placeholder="Search message...">
+
+                <!-- Buttons -->
+                <div class="button-group">
+
+                    <button class="search-btn" onclick="searchLogs()">
+                        🔍 Search Logs
+                    </button>
+
+                    <button class="reset-btn" onclick="resetFilters()">
+                        ↺ Reset Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="table-section">
+
+            <div class="table-header">
+                <h2>Search Results</h2>
+                <button class="export-btn">Export CSV</button>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Application</th>
+                        <th>Type</th>
+                        <th>Priority</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+
+                <tbody id="logTable">
+
+                    <tr>
+                        <td>2026-12-08 10:15</td>
+                        <td>PaymentService</td>
+                        <td><span class="badge error-bg">ERROR</span></td>
+                        <td><span class="badge critical-bg">Critical</span></td>
+                        <td>Database connection failed</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-12-08 10:20</td>
+                        <td>OrderService</td>
+                        <td><span class="badge warn-bg">WARN</span></td>
+                        <td><span class="badge medium-bg">Medium</span></td>
+                        <td>Request timeout</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-12-08 10:35</td>
+                        <td>UserService</td>
+                        <td><span class="badge info-bg">INFO</span></td>
+                        <td><span class="badge low-bg">Low</span></td>
+                        <td>User login successful</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
